@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KP Tech Works | 小さな会社の「情シス担当」を、外から。</title>
+  <meta name="description" content="中小企業・個人事業主向けの社内情報システム代行、PC導入・修理、ネットワーク・サーバ構築、データ復旧ならKP Tech Works。IT現場経験20年以上のエンジニアが対応します。">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Noto Sans JP & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', '"Inter"', 'sans-serif'],
+            en: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#07101D',
+              900: '#0B192C',
+              800: '#112240',
+              700: '#1E3A5F',
+            },
+            royal: {
+              600: '#1D4ED8',
+              500: '#2563EB',
+              400: '#3B82F6',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ヒーローセクション：濃紺グラデーション＆繊細な幾何学グリッド背景 */
+    .bg-hero-navy {
+      background: linear-gradient(135deg, #0B192C 0%, #112240 55%, #0B192C 100%);
+      position: relative;
+    }
+    .bg-hero-grid {
+      background-image:
+        radial-gradient(circle at 82% 22%, rgba(29, 78, 216, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 12% 85%, rgba(59, 130, 246, 0.16) 0%, transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    /* カードホバー時の洗練されたトランジション */
+    .card-elevate {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease;
+    }
+    .card-elevate:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 32px -12px rgba(11, 25, 44, 0.14);
+      border-color: #93C5FD;
+    }
+    .card-dark-elevate {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease;
+    }
+    .card-dark-elevate:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 32px -12px rgba(0, 0, 0, 0.45);
+      border-color: rgba(59, 130, 246, 0.55);
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-800 bg-white antialiased selection:bg-royal-600 selection:text-white">
+
+  <!-- =====================================================================
+       1. ヘッダー（固定ナビゲーション）
+  ====================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+
+        <!-- 左：ブランドロゴ -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-royal-500 to-royal-600 flex items-center justify-center text-white shadow-md shadow-navy-950/60 group-hover:from-royal-400 group-hover:to-royal-500 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+            </svg>
+          </div>
+          <div>
+            <span class="block font-en font-bold text-lg sm:text-xl tracking-tight text-white leading-none">
+              KP Tech Works
+            </span>
+            <span class="block font-en text-[10px] sm:text-xs text-slate-400 tracking-wider mt-1">
+              IT Support &amp; Infrastructure
+            </span>
+          </div>
+        </a>
+
+        <!-- 右：PC用ナビゲーション -->
+        <nav class="hidden lg:flex items-center gap-7">
+          <a href="#home" class="text-sm font-medium text-slate-300 hover:text-white transition">ホーム</a>
+          <a href="#services" class="text-sm font-medium text-slate-300 hover:text-white transition">サービス内容</a>
+          <a href="#qualifications" class="text-sm font-medium text-slate-300 hover:text-white transition">保有資格・経歴</a>
+          <a href="#flow" class="text-sm font-medium text-slate-300 hover:text-white transition">ご相談の流れ</a>
+          <a href="#contact" class="text-sm font-medium text-slate-300 hover:text-white transition">お問い合わせ</a>
+          <a href="#contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-royal-600 hover:bg-royal-500 text-white text-sm font-bold shadow-lg shadow-navy-950/50 transition">
+            <span>お問い合わせ</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+        </nav>
+
+        <!-- モバイル用メニューボタン -->
+        <button id="mobile-menu-btn" type="button" aria-label="メニューを開く" class="lg:hidden p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- モバイル用メニュー -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-navy-800 border-b border-white/10 px-4 pt-2 pb-6 space-y-1.5">
+      <a href="#home" class="mobile-nav-link block px-3 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-white/10">ホーム</a>
+      <a href="#services" class="mobile-nav-link block px-3 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-white/10">サービス内容</a>
+      <a href="#qualifications" class="mobile-nav-link block px-3 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-white/10">保有資格・経歴</a>
+      <a href="#flow" class="mobile-nav-link block px-3 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-white/10">ご相談の流れ</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-white/10">お問い合わせ</a>
+      <div class="pt-2">
+        <a href="#contact" class="mobile-nav-link block w-full text-center px-4 py-3.5 rounded-lg bg-royal-600 hover:bg-royal-500 text-white font-bold">
+          お問い合わせ
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. ファーストビュー（ヒーローセクション）
+  ====================================================================== -->
+  <section id="home" class="bg-hero-navy text-white overflow-hidden">
+    <div class="bg-hero-grid pt-28 pb-20 sm:pt-36 sm:pb-28 lg:pt-44 lg:pb-32 relative">
+
+      <!-- 右側背景の繊細なネットワーク・回路モチーフSVG -->
+      <div class="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 w-[540px] h-[540px] pointer-events-none opacity-25">
+        <svg viewBox="0 0 500 500" fill="none" class="w-full h-full">
+          <circle cx="340" cy="250" r="180" stroke="#3B82F6" stroke-width="1" stroke-dasharray="4 6" />
+          <circle cx="340" cy="250" r="120" stroke="#60A5FA" stroke-width="1" />
+          <path d="M120 140 H230 L270 180 H380" stroke="#3B82F6" stroke-width="1.5" />
+          <path d="M90 250 H210 L250 290 H410" stroke="#60A5FA" stroke-width="1.5" />
+          <path d="M150 360 H260 L300 320 H430" stroke="#3B82F6" stroke-width="1.5" />
+          <circle cx="230" cy="140" r="4" fill="#3B82F6" />
+          <circle cx="380" cy="180" r="5" fill="#93C5FD" />
+          <circle cx="210" cy="250" r="4" fill="#60A5FA" />
+          <circle cx="410" cy="290" r="5" fill="#3B82F6" />
+          <circle cx="260" cy="360" r="4" fill="#93C5FD" />
+        </svg>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-3xl">
+
+          <!-- サブタイトル -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-royal-600/20 border border-royal-400/35 text-blue-200 font-en text-xs sm:text-sm font-semibold tracking-wider mb-6">
+            <span class="w-2 h-2 rounded-full bg-royal-400 animate-pulse"></span>
+            <span>IT Support &amp; Infrastructure</span>
+          </div>
+
+          <!-- メインコピー -->
+          <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-tight leading-[1.28] mb-6">
+            小さな会社の<br class="sm:hidden">「情シス担当」を、<br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-sky-200 to-white">外から。</span>
+          </h1>
+
+          <!-- リード文 -->
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-10 max-w-2xl">
+            社内にIT担当者がいない、または兼任で手が回らない。そんな中小企業や個人事業主の方に代わって、PC・ネットワーク・サーバーの導入から日々のトラブル対応までを引き受けます。IT現場で20年以上の経験を持つエンジニアが対応します。
+          </p>
+
+          <!-- CTAボタン（2ボタン構成） -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <a href="#contact" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-royal-600 hover:bg-royal-500 text-white font-bold text-base shadow-xl shadow-navy-950/70 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span>無料相談・お問い合わせ</span>
+            </a>
+            <a href="#services" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/25 text-white font-bold text-base transition">
+              <span>サービス詳細</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. サービス（SERVICES）：白背景・2カラムカードレイアウト
+  ====================================================================== -->
+  <section id="services" class="py-20 sm:py-28 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- セクション見出し -->
+      <div class="max-w-3xl mb-14">
+        <p class="font-en text-xs sm:text-sm font-bold tracking-widest text-royal-600 uppercase mb-2">SERVICES</p>
+        <h2 class="text-2xl sm:text-4xl font-bold text-navy-900 tracking-tight mb-4">サービス内容</h2>
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+          日々のちょっとしたお困りごとから社内インフラの設計・構築・保守まで、事業規模やご状況に合わせて柔軟にサポートします。
+        </p>
+      </div>
+
+      <!-- 2カラムカードレイアウト -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+
+        <!-- 左カード：社内情報システム代行 -->
+        <div class="card-elevate rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-navy-900 px-6 sm:px-8 py-6 text-white">
+            <span class="inline-block font-en text-xs font-semibold tracking-wider text-blue-300 uppercase mb-1">IT Outsourcing</span>
+            <h3 class="text-xl sm:text-2xl font-bold">社内情報システム代行</h3>
+          </div>
+
+          <div class="p-6 sm:p-8 flex-1 flex flex-col">
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed bg-blue-50/70 border border-blue-100 rounded-xl p-4 mb-7">
+              「ITのことは、とりあえず <span class="font-en font-bold text-navy-900">KP Tech Works</span> に聞けばいい」という状態をつくります。社内に担当者を置く代わりに、外部の情シスとしてご利用ください。
+            </p>
+
+            <ul class="space-y-5 flex-1">
+              <li class="flex items-start gap-3.5">
+                <span class="w-6 h-6 rounded-full bg-royal-600/10 text-royal-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                <div>
+                  <h4 class="font-bold text-navy-900 text-base">IT全般の相談窓口</h4>
+                  <p class="text-sm text-slate-600 mt-0.5 leading-relaxed">日々の「これ、どうすれば？」にお答えします</p>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-3.5">
+                <span class="w-6 h-6 rounded-full bg-royal-600/10 text-royal-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                <div>
+                  <h4 class="font-bold text-navy-900 text-base">PC導入・入替・データ移行</h4>
+                  <p class="text-sm text-slate-600 mt-0.5 leading-relaxed">機種選定から初期設定、旧PCからの引き継ぎまで</p>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-3.5">
+                <span class="w-6 h-6 rounded-full bg-royal-600/10 text-royal-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                <div>
+                  <h4 class="font-bold text-navy-900 text-base">ネットワーク・VPN構築</h4>
+                  <p class="text-sm text-slate-600 mt-0.5 leading-relaxed">社内LAN、Wi-Fi、拠点間やテレワークの接続</p>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-3.5">
+                <span class="w-6 h-6 rounded-full bg-royal-600/10 text-royal-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                <div>
+                  <h4 class="font-bold text-navy-900 text-base">サーバ・NAS構築と保守</h4>
+                  <p class="text-sm text-slate-600 mt-0.5 leading-relaxed">ファイル共有、アクセス権、バックアップの設計と運用</p>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-3.5">
+                <span class="w-6 h-6 rounded-full bg-royal-600/10 text-royal-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                <div>
+                  <h4 class="font-bold text-navy-900 text-base">トラブル対応・オンサイト</h4>
+                  <p class="text-sm text-slate-600 mt-0.5 leading-relaxed">訪問またはリモートで障害に対応します</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 右カード：その他のサポート -->
+        <div class="card-elevate rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-navy-800 px-6 sm:px-8 py-6 text-white">
+            <span class="inline-block font-en text-xs font-semibold tracking-wider text-blue-300 uppercase mb-1">Technical &amp; Hardware Support</span>
+            <h3 class="text-xl sm:text-2xl font-bold">その他のサポート</h3>
+          </div>
+
+          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed bg-slate-50 border border-slate-200/80 rounded-xl p-4 mb-7">
+                スポットでの技術支援や機器トラブルにも柔軟に対応いたします。ご依頼の形（継続サポート、スポット対応）はお気軽にご相談ください。
+              </p>
+
+              <ul class="space-y-5">
+                <li class="flex items-start gap-3.5">
+                  <span class="w-6 h-6 rounded-full bg-royal-600/10 text-royal-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h4 class="font-bold text-navy-900 text-base">データ復旧・バックアップ（データ救出・保護）</h4>
+                    <p class="text-sm text-slate-600 mt-0.5 leading-relaxed">起動しなくなったPCやストレージからのデータ救出、および障害に備えるバックアップ環境の整備に対応します。</p>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-3.5">
+                  <span class="w-6 h-6 rounded-full bg-royal-600/10 text-royal-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h4 class="font-bold text-navy-900 text-base">自作PC製作（業務用・検証用など）</h4>
+                    <p class="text-sm text-slate-600 mt-0.5 leading-relaxed">業務用・検証用など、市販のメーカー製PCでは満たせないスペックや拡張性に合わせて設計・製作します。</p>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-3.5">
+                  <span class="w-6 h-6 rounded-full bg-royal-600/10 text-royal-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h4 class="font-bold text-navy-900 text-base">PC修理（ハード・ソフト）</h4>
+                    <p class="text-sm text-slate-600 mt-0.5 leading-relaxed">お付き合いのあるお客様のサポートの一環として対応します。</p>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-3.5">
+                  <span class="w-6 h-6 rounded-full bg-royal-600/10 text-royal-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h4 class="font-bold text-navy-900 text-base">メーカー製・自作機／ノート・デスクトップ対応</h4>
+                    <p class="text-sm text-slate-600 mt-0.5 leading-relaxed">液晶・基板・SSD交換、OS再インストール等、機種や形態を問わず幅広く対応します。</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. 保有資格・経歴（QUALIFICATIONS & EXPERIENCE）：濃紺背景（#0B192C）
+  ====================================================================== -->
+  <section id="qualifications" class="py-20 sm:py-28 bg-navy-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- セクション見出し -->
+      <div class="max-w-3xl mb-14">
+        <p class="font-en text-xs sm:text-sm font-bold tracking-widest text-blue-400 uppercase mb-2">QUALIFICATIONS</p>
+        <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">保有資格・認定証</h2>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+          確かな技術と国際規格・公認資格に基づく安心のITサービス
+        </p>
+      </div>
+
+      <!-- 3カラムのダークスレートカード（#112240）＋白背景ロゴボックス -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+
+        <!-- カード1：ITIL® Foundation Certificate (AXELOS / EXIN) -->
+        <div class="card-dark-elevate rounded-2xl bg-navy-800 border border-white/10 p-6 flex flex-col">
+          <!-- 白背景のロゴボックス（AXELOS + EXIN） -->
+          <div class="h-36 w-full rounded-xl bg-white p-5 flex items-center justify-center mb-6 shadow-inner">
+            <svg viewBox="0 0 280 110" class="max-h-24 w-auto" role="img" aria-label="AXELOS GLOBAL BEST PRACTICE / EXIN">
+              <!-- 上段：AXELOS GLOBAL BEST PRACTICE -->
+              <g transform="translate(22, 10)">
+                <!-- えんじ色の渦巻きシンボル -->
+                <circle cx="20" cy="20" r="16" fill="#8C1D40" />
+                <path d="M20 8 C27 8, 32 13, 32 20 C32 27, 27 32, 20 32 C14 32, 10 28, 10 22 C10 17, 14 13, 19 13 C23 13, 26 16, 26 20 C26 23, 23 26, 20 26 C18 26, 16 24, 16 22" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M31 28 L37 35 L29 33 Z" fill="#8C1D40" />
+                <!-- AXELOS 文字 -->
+                <text x="45" y="24" font-family="'Inter', Arial, sans-serif" font-size="22" font-weight="800" fill="#581C33" letter-spacing="1.2">AXELOS</text>
+                <text x="46" y="36" font-family="'Inter', Arial, sans-serif" font-size="8.2" font-weight="700" fill="#64748B" letter-spacing="0.9">GLOBAL BEST PRACTICE</text>
+              </g>
+
+              <!-- 中央仕切り線 -->
+              <line x1="36" y1="56" x2="244" y2="56" stroke="#E2E8F0" stroke-width="1.2" />
+
+              <!-- 下段：EXIN（ディープネイビー） -->
+              <g transform="translate(76, 66)">
+                <!-- Eの3本バー＋Xモチーフ -->
+                <rect x="0" y="3" width="22" height="4.2" rx="2.1" fill="#0B192C" />
+                <rect x="0" y="13" width="18" height="4.2" rx="2.1" fill="#0B192C" />
+                <rect x="0" y="23" width="22" height="4.2" rx="2.1" fill="#0B192C" />
+                <path d="M26 2 L42 28 M42 2 L24 31" stroke="#0B192C" stroke-width="4.2" stroke-linecap="round" />
+                <text x="50" y="25" font-family="'Inter', Arial, sans-serif" font-size="25" font-weight="800" fill="#0B192C" letter-spacing="1.8">IN</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-en text-lg font-bold text-white mb-1">ITIL® Foundation Certificate</h3>
+              <p class="text-xs font-medium text-blue-300 mb-4">ITサービスマネジメント国際資格</p>
+            </div>
+            <div class="pt-4 border-t border-white/10 text-xs text-slate-300 space-y-1.5 font-en">
+              <p>Certificate No: 5787411.20574122 / Candidate No: 5787411</p>
+              <p>Effective: 10 September 2016</p>
+              <p>Issued by AXELOS / EXIN</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- カード2：ドットコムマスター ADVANCE★★ -->
+        <div class="card-dark-elevate rounded-2xl bg-navy-800 border border-white/10 p-6 flex flex-col">
+          <!-- 白背景のロゴボックス（アイソレーションゾーン遵守） -->
+          <div class="h-36 w-full rounded-xl bg-white p-5 flex items-center justify-center mb-6 shadow-inner">
+            <svg viewBox="0 0 220 136" class="max-h-24 w-auto" role="img" aria-label=".com Master ADVANCE ★★ NTT Communications">
+              <g transform="translate(30, 10)">
+                <!-- 土星モチーフ＋ピラミッドシルエット（指定シルバー #A6A8AB） -->
+                <g fill="#A6A8AB">
+                  <path d="M36 42 C24 36, 48 16, 84 6 C116 -3, 136 0, 130 12 C124 23, 98 39, 68 48 C52 53, 41 46, 36 42 Z M48 38 C53 41, 65 40, 82 34 C101 27, 117 16, 119 10 C121 5, 106 7, 86 14 C65 21, 45 33, 48 38 Z" />
+                  <circle cx="80" cy="24" r="17" />
+                  <path d="M62 39 C72 42, 89 37, 99 30 C101 35, 93 43, 84 46 L98 86 C86 89, 74 89, 62 86 L76 46 C69 45, 64 42, 62 39 Z" />
+                </g>
+                <text x="80" y="61" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16.5" font-weight="700" fill="#18181B" letter-spacing="0.4">.com Master</text>
+                <line x1="22" y1="65.5" x2="138" y2="65.5" stroke="#18181B" stroke-width="1.3" />
+                <text x="80" y="81" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15.5" font-weight="700" fill="#18181B" letter-spacing="1.2">ADVANCE</text>
+                <line x1="22" y1="85.5" x2="138" y2="85.5" stroke="#18181B" stroke-width="1.3" />
+                <g fill="#A6A8AB" transform="translate(59, 89)">
+                  <polygon points="8,0 10.2,4.8 15.5,5.4 11.6,9 12.6,14.2 8,11.6 3.4,14.2 4.4,9 0.5,5.4 5.8,4.8" />
+                  <polygon points="34,0 36.2,4.8 41.5,5.4 37.6,9 38.6,14.2 34,11.6 29.4,14.2 30.4,9 26.5,5.4 31.8,4.8" />
+                </g>
+                <line x1="22" y1="106.5" x2="138" y2="106.5" stroke="#18181B" stroke-width="1.3" />
+                <text x="80" y="116" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="600" fill="#18181B" letter-spacing="0.2">NTT Communications</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-white mb-1">ドットコムマスター ADVANCE★★</h3>
+              <p class="text-xs font-medium text-blue-300 mb-4">NTTコミュニケーションズ認定 ネットワーク・IT総合検定</p>
+            </div>
+            <div class="pt-4 border-t border-white/10 text-xs text-slate-300 space-y-1.5">
+              <p>認定番号: 1304220600189</p>
+              <p>認定日: 2014年6月30日</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- カード3：パソコン整備士 2級（特定非営利活動法人 IT整備士協会） -->
+        <div class="card-dark-elevate rounded-2xl bg-navy-800 border border-white/10 p-6 flex flex-col">
+          <!-- 白背景のロゴボックス（IMEA 特定非営利活動法人 IT整備士協会） -->
+          <div class="h-36 w-full rounded-xl bg-white p-5 flex items-center justify-center mb-6 shadow-inner">
+            <svg viewBox="0 0 360 72" class="max-h-16 w-auto" role="img" aria-label="IMEA 特定非営利活動法人 IT整備士協会">
+              <g transform="translate(8, 12)">
+                <path d="M14 4 L21 4 L9 46 L2 46 Z" fill="#8C1D40" />
+                <path d="M23 12 L26 12 L16 46 L13 46 Z" fill="#8C1D40" opacity="0.65" />
+                <path d="M28 19 L30 19 L22 46 L20 46 Z" fill="#8C1D40" opacity="0.35" />
+                <path d="M33 46 L33 4 L41 4 L51 28 L61 4 L69 4 L69 46 L61 46 L61 18 L51 40 L41 18 L41 46 Z" fill="#6E6E72" />
+                <path d="M75 4 L103 4 L103 11 L83 11 L83 21 L100 21 L100 28 L83 28 L83 39 L103 39 L103 46 L75 46 Z" fill="#6E6E72" />
+                <path d="M107 46 L107 12 C107 7 111 4 116 4 L128 4 C133 4 137 7 137 12 L147 46 L138 46 L134 32 L115 32 L115 46 Z M115 11 L115 24 L132 24 L129 11 Z" fill="#6E6E72" />
+                <rect x="103" y="23" width="13" height="6" fill="#8C1D40" />
+                <rect x="122" y="23" width="14" height="6" fill="#8C1D40" />
+                <rect x="116" y="15" width="6" height="8" fill="#8C1D40" />
+                <rect x="116" y="29" width="6" height="17" fill="#8C1D40" />
+              </g>
+              <g transform="translate(166, 23)" fill="#3F3F46">
+                <text x="0" y="0" font-family="'Noto Sans JP', sans-serif" font-size="12.5" font-weight="500" letter-spacing="1.2">特定非営利活動法人</text>
+                <text x="0" y="31" font-family="'Noto Sans JP', sans-serif" font-size="25" font-weight="700" letter-spacing="2.2">IT整備士協会</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-white mb-1">パソコン整備士 2級</h3>
+              <p class="text-xs font-medium text-blue-300 mb-4">特定非営利活動法人 IT整備士協会 個人活動会員</p>
+            </div>
+            <div class="pt-4 border-t border-white/10 text-xs text-slate-300 space-y-1.5">
+              <p>会員番号: IDC3043</p>
+              <p>パソコン保守・修理・トラブル対応技能認定</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 区切り線と 経歴・実績 サブブロック -->
+      <div class="mt-20 pt-16 border-t border-white/15">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="font-en text-xs sm:text-sm font-bold tracking-widest text-blue-400 uppercase mb-2">EXPERIENCE</p>
+          <h3 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">経歴・実績</h3>
+        </div>
+
+        <!-- 3カラムの経験年数カード -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="rounded-2xl bg-navy-800/90 border border-white/10 p-7 text-center">
+            <div class="flex items-baseline justify-center gap-1 mb-2">
+              <span class="font-en text-4xl sm:text-5xl font-extrabold text-white">10</span>
+              <span class="text-lg font-bold text-blue-400">年</span>
+            </div>
+            <p class="text-sm sm:text-base font-medium text-slate-200">
+              テクニカルサポート・フィールドエンジニア・ヘルプデスク
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-navy-800/90 border border-white/10 p-7 text-center">
+            <div class="flex items-baseline justify-center gap-1 mb-2">
+              <span class="font-en text-4xl sm:text-5xl font-extrabold text-white">4</span>
+              <span class="text-lg font-bold text-blue-400">年</span>
+            </div>
+            <p class="text-sm sm:text-base font-medium text-slate-200">
+              インフラエンジニア
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-navy-800/90 border border-white/10 p-7 text-center">
+            <div class="flex items-baseline justify-center gap-1 mb-2">
+              <span class="font-en text-4xl sm:text-5xl font-extrabold text-white">10</span>
+              <span class="text-lg font-bold text-blue-400">年</span>
+            </div>
+            <p class="text-sm sm:text-base font-medium text-slate-200">
+              PC修理・サポート
+            </p>
+          </div>
+        </div>
+
+        <p class="text-center text-sm sm:text-base text-slate-300 mt-8">
+          IT現場で20年以上の経験・インフラ構築からテクニカルサポートまで
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. ご相談の流れ（FLOW）：クールライトグレー背景（#F8FAFC）
+  ====================================================================== -->
+  <section id="flow" class="py-20 sm:py-28 bg-[#F8FAFC] border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- セクション見出し -->
+      <div class="max-w-3xl mb-14">
+        <p class="font-en text-xs sm:text-sm font-bold tracking-widest text-royal-600 uppercase mb-2">FLOW</p>
+        <h2 class="text-2xl sm:text-4xl font-bold text-navy-900 tracking-tight mb-4">ご相談の流れ</h2>
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+          お問い合わせから作業完了・アフターフォローまで、分かりやすく丁寧にご案内いたします。
+        </p>
+      </div>
+
+      <!-- 4ステップ横並びカードグリッド -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Step 01 -->
+        <div class="card-elevate rounded-2xl bg-white border border-slate-200 p-6 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-en text-xs font-bold tracking-widest text-royal-600 bg-blue-50 px-3 py-1 rounded-full">STEP 01</span>
+          </div>
+          <h3 class="text-lg font-bold text-navy-900 mb-2.5">お問い合わせ</h3>
+          <p class="text-sm text-slate-600 leading-relaxed flex-1">
+            フォームまたはLINEより現在の状況やお悩みをお知らせください
+          </p>
+        </div>
+
+        <!-- Step 02 -->
+        <div class="card-elevate rounded-2xl bg-white border border-slate-200 p-6 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-en text-xs font-bold tracking-widest text-royal-600 bg-blue-50 px-3 py-1 rounded-full">STEP 02</span>
+          </div>
+          <h3 class="text-lg font-bold text-navy-900 mb-2.5">ヒアリング・お見積り</h3>
+          <p class="text-sm text-slate-600 leading-relaxed flex-1">
+            現状の環境を確認し、最適な対応プランとお見積りをご提案します
+          </p>
+        </div>
+
+        <!-- Step 03 -->
+        <div class="card-elevate rounded-2xl bg-white border border-slate-200 p-6 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-en text-xs font-bold tracking-widest text-royal-600 bg-blue-50 px-3 py-1 rounded-full">STEP 03</span>
+          </div>
+          <h3 class="text-lg font-bold text-navy-900 mb-2.5">作業実施</h3>
+          <p class="text-sm text-slate-600 leading-relaxed flex-1">
+            リモートまたはオンサイト訪問にて、設定・構築・トラブル解決を行います
+          </p>
+        </div>
+
+        <!-- Step 04 -->
+        <div class="card-elevate rounded-2xl bg-white border border-slate-200 p-6 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-en text-xs font-bold tracking-widest text-royal-600 bg-blue-50 px-3 py-1 rounded-full">STEP 04</span>
+          </div>
+          <h3 class="text-lg font-bold text-navy-900 mb-2.5">完了・アフターフォロー</h3>
+          <p class="text-sm text-slate-600 leading-relaxed flex-1">
+            動作確認・ご報告後、継続的な運用サポートも承ります
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. お問い合わせ（CONTACT）：白背景・左Googleフォーム（60%）／右LINE（40%）
+  ====================================================================== -->
+  <section id="contact" class="py-20 sm:py-28 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- セクション見出し -->
+      <div class="max-w-3xl mb-14">
+        <p class="font-en text-xs sm:text-sm font-bold tracking-widest text-royal-600 uppercase mb-2">CONTACT</p>
+        <h2 class="text-2xl sm:text-4xl font-bold text-navy-900 tracking-tight mb-4">お問い合わせ</h2>
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+          「何から相談していいか分からない」という段階でも大丈夫です。下記フォームまたはLINEよりお気軽にご連絡ください。
+        </p>
+      </div>
+
+      <!-- 2カラムレスポンシブレイアウト（左60% / 右40%） -->
+      <div class="flex flex-col lg:flex-row gap-8 items-start">
+
+        <!-- 左（60%）：Googleフォーム埋め込み -->
+        <div class="w-full lg:w-[60%] bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
+          <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLSebhgNdgZhTQChiLeGdZaTm2ybrM668ufqe4Wh6THVQES1ZCQ/viewform?embedded=true"
+            width="100%"
+            height="960"
+            frameborder="0"
+            marginheight="0"
+            marginwidth="0"
+            title="KP Tech Works お問い合わせフォーム"
+            style="display: block; width: 100%; max-width: 100%; border: 0; border-radius: 8px;">
+            読み込んでいます…
+          </iframe>
+        </div>
+
+        <!-- 右（40%）：LINEでのご連絡はこちら -->
+        <div class="w-full lg:w-[40%] space-y-6">
+          <div class="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-6 sm:p-8 text-center shadow-sm">
+            <h3 class="text-xl font-bold text-navy-900 mb-5">LINEでのご連絡はこちら</h3>
+
+            <!-- LINE QRコード画像（line.jpg）＋ フォールバック表示 -->
+            <div class="flex justify-center mb-5">
+              <img
+                src="line.jpg"
+                alt="LINE QRコード"
+                style="width: 190px; height: 190px; object-fit: contain; background: #FFFFFF; padding: 10px; border: 1px solid #E2E8F0; border-radius: 12px;"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+              <!-- line.jpg 未配置時のフォールバックQRプレースホルダー -->
+              <div style="display: none; width: 190px; height: 190px;" class="bg-white border border-slate-200 rounded-xl p-3 flex-col items-center justify-center text-slate-400">
+                <svg class="w-16 h-16 mb-2 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 6.75h.75v.75h-.75v-.75zM6.75 16.5h.75v.75h-.75v-.75zM16.5 6.75h.75v.75h-.75v-.75zM13.5 13.5h.75v.75h-.75v-.75zM13.5 19.5h.75v.75h-.75v-.75zM19.5 13.5h.75v.75h-.75v-.75zM19.5 19.5h.75v.75h-.75v-.75zM16.5 16.5h.75v.75h-.75v-.75z" />
+                </svg>
+                <span class="text-xs font-semibold text-slate-500">line.jpg を配置して表示</span>
+              </div>
+            </div>
+
+            <!-- グリーンLINEバッジ -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#06C755]/15 text-[#059642] font-bold text-sm mb-4">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+              </svg>
+              <span>LINE</span>
+            </div>
+
+            <p class="text-sm text-slate-600 leading-relaxed text-left sm:text-center">
+              スマートフォンのカメラでQRコードを読み取り、友だち追加のうえメッセージでお気軽にご相談ください。
+            </p>
+          </div>
+
+          <!-- 対応エリア補足カード -->
+          <div class="rounded-2xl bg-navy-800 text-white p-6">
+            <h4 class="font-en text-xs font-bold tracking-widest text-blue-300 uppercase mb-3">SERVICE AREA</h4>
+            <p class="text-sm text-slate-200 leading-relaxed">
+              <strong class="text-white">神奈川県川崎市・横浜市、東京都</strong>に対応しています。
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. フッター：濃紺背景（#0B192C）・左：所在地 / 右：コピーライト
+  ====================================================================== -->
+  <footer class="bg-navy-900 text-white py-10 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-slate-300">所在地：神奈川県川崎市</p>
+      <p class="font-en text-sm text-slate-400">&copy; 2026 KP Tech Works</p>
+    </div>
+  </footer>
+
+  <!-- モバイルメニュー開閉制御スクリプト -->
+  <script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+      } else {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      }
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) {
+          toggleMobileMenu();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
