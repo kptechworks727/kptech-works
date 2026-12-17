@@ -1,0 +1,33 @@
+---
+layout: default
+---
+  <section class="bg-hero-navy text-white">
+    <div class="bg-hero-grid pt-28 pb-12 sm:pt-36 sm:pb-16">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <a href="/blog/" class="inline-flex items-center gap-1.5 text-sm text-blue-200 hover:text-white transition mb-6">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+          ブログ一覧へ
+        </a>
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <time datetime="{{ page.date | date_to_xmlschema }}" class="font-en text-sm text-slate-300">{{ page.date | date: "%Y.%m.%d" }}</time>
+          {% if page.category %}<span class="px-3 py-1 rounded-full bg-royal-600/25 border border-royal-400/35 text-blue-200 text-xs font-semibold">{{ page.category }}</span>{% endif %}
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-bold tracking-tight leading-snug">{{ page.title }}</h1>
+      </div>
+    </div>
+  </section>
+
+  <main class="py-12 sm:py-16">
+    <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10">
+        <div class="prose prose-slate max-w-none prose-headings:text-navy-900 prose-a:text-royal-600 prose-img:rounded-xl leading-relaxed">
+{{ content }}
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-between">
+        <a href="/blog/" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-slate-300 bg-white hover:border-royal-400 text-navy-900 font-bold transition">ブログ一覧へ</a>
+        <a href="/#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-royal-600 hover:bg-royal-500 text-white font-bold transition">ITのご相談・お問い合わせ</a>
+      </div>
+    </article>
+  </main>

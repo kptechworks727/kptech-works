@@ -1,0 +1,27 @@
+# KP Tech Works サイト設定（GitHub Pages / Jekyll）
+title: KP Tech Works
+description: 中小企業・個人事業主向けのIT支援。PCや社内ITに役立つ情報をお届けします。
+url: "https://www.kptech.info"
+baseurl: ""
+lang: ja
+timezone: Asia/Tokyo
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: true
+
+# ブログ記事のURL： https://www.kptech.info/blog/2026/12/17/welcome/
+permalink: /blog/:year/:month/:day/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+# サイトに公開しないファイル
+exclude:
+  - README.md
+  - HOW-TO-POST.md

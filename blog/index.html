@@ -1,0 +1,35 @@
+---
+layout: default
+title: ブログ
+description: KP Tech Works のブログ。PC修理の記録や、日々のITに役立つちょっとした情報をお届けします。
+---
+  <section class="bg-hero-navy text-white">
+    <div class="bg-hero-grid pt-28 pb-14 sm:pt-36 sm:pb-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="font-en text-xs sm:text-sm font-bold tracking-widest text-blue-300 uppercase mb-2">BLOG</p>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">ブログ</h1>
+        <p class="text-slate-300 max-w-2xl">PC修理の記録や、日々のITに役立つちょっとした情報をお届けします。</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="py-12 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      {% if site.posts.size > 0 %}
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {% for post in site.posts %}
+        <a href="{{ post.url }}" class="card-elevate group block bg-white rounded-2xl border border-slate-200 p-6 sm:p-7">
+          <div class="flex flex-wrap items-center gap-3 mb-3">
+            <time datetime="{{ post.date | date_to_xmlschema }}" class="font-en text-sm text-slate-500">{{ post.date | date: "%Y.%m.%d" }}</time>
+            {% if post.category %}<span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-royal-600 text-xs font-semibold">{{ post.category }}</span>{% endif %}
+          </div>
+          <h2 class="text-lg font-bold text-navy-900 leading-snug mb-3 group-hover:text-royal-600 transition">{{ post.title }}</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 90 }}</p>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="text-slate-600">記事は準備中です。</p>
+      {% endif %}
+    </div>
+  </main>

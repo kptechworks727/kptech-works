@@ -1,0 +1,21 @@
+  <footer class="bg-navy-900 text-white py-10 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-slate-300">所在地：神奈川県川崎市</p>
+      <p class="font-en text-sm text-slate-400">&copy; {{ site.time | date: "%Y" }} KP Tech Works</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      btn.addEventListener('click', function () {
+        const opening = menu.classList.contains('hidden');
+        menu.classList.toggle('hidden', !opening);
+        iconOpen.classList.toggle('hidden', opening);
+        iconClose.classList.toggle('hidden', !opening);
+      });
+    })();
+  </script>
